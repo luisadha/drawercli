@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env bash
 
-VERSION="1.4.0"
+VERSION="1.4.1"
 
 while getopts "hv" opt; do
   case $opt in
@@ -19,6 +19,20 @@ while getopts "hv" opt; do
       ;;
   esac
 done
+
+echo "Load the app list takes a few seconds each time it runs. We recommend switching to the Aurora version."
+read -r -p "Would you like to install the Aurora version? [y/N]: " confirm
+
+if [[ "$confirm" =~ ^[Yy]$ ]]; then
+  echo "Installing DrawerCLI Aurora..."
+  curl -fsSL https://luisadha.github.io/drawercli-aurora | INCLUDE_SYSTEM_APPS=true INSTALL_LAUNCHER=true bash
+  rm -f /data/data/com.termux/files/usr/bin/drawercli
+  ln -sf /data/data/com.termux/files/usr/bin/drawercli-aurora-rs /data/data/com.termux/files/usr/bin/drawercli
+  echo "Done! Please restart drawercli."
+  exit 0
+else
+  echo "Procced with the Nova version..."
+fi
 
 shift $((OPTIND - 1))
 

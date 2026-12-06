@@ -1,5 +1,5 @@
 {
   "name": "drawercli",
-  "type": "scripts",
+  "type": "cli-app",
   "version": "1.4.0"
 }

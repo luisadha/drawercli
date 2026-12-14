@@ -25,7 +25,7 @@ read -r -p "Would you like to install the Aurora version? [y/N]: " confirm
 
 if [[ "$confirm" =~ ^[Yy]$ ]]; then
   echo "Installing DrawerCLI Aurora..."
-  curl -fsSL https://drawercli-aurora.vercel.app/ | LEGACY_LAUNCHER_NAME=drawercli INCLUDE_SYSTEM_APPS=true bash
+  curl -fsSL https://drawercli-aurora.vercel.app/ | LEGACY_LAUNCHER_NAME=drawercli bash
   # berhasil hanya jika drawercli sudah mengarah ke launcher
   if [[ "$(head -c 4 "$PREFIX/bin/drawercli" | tail -c 3)" == ELF ]]; then
     echo "Done! Please restart drawercli."

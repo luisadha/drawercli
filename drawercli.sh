@@ -27,7 +27,7 @@ if [[ "$confirm" =~ ^[Yy]$ ]]; then
   echo "Installing DrawerCLI Aurora..."
   curl -fsSL https://drawercli-aurora.vercel.app/ | LEGACY_LAUNCHER_NAME=drawercli INCLUDE_SYSTEM_APPS=true bash
   # berhasil hanya jika drawercli sudah mengarah ke launcher
-  if [[ "$PREFIX/bin/drawercli" -ef "$PREFIX/bin/drawercli-aurora-rs" ]]; then
+  if [[ "$(head -c 4 "$PREFIX/bin/drawercli" | tail -c 3)" == ELF ]]; then
     echo "Done! Please restart drawercli."
     exit 0
   fi

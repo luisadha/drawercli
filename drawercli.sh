@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env bash
 
-VERSION="1.4.1"
+VERSION="1.4.2"
 
 while getopts "hv" opt; do
   case $opt in
@@ -25,13 +25,15 @@ read -r -p "Would you like to install the Aurora version? [y/N]: " confirm
 
 if [[ "$confirm" =~ ^[Yy]$ ]]; then
   echo "Installing DrawerCLI Aurora..."
-  curl -fsSL https://luisadha.github.io/drawercli-aurora | INCLUDE_SYSTEM_APPS=true INSTALL_LAUNCHER=true bash
-  rm -f /data/data/com.termux/files/usr/bin/drawercli
-  ln -sf /data/data/com.termux/files/usr/bin/drawercli-aurora-rs /data/data/com.termux/files/usr/bin/drawercli
-  echo "Done! Please restart drawercli."
-  exit 0
+  curl -fsSL https://luisadha.github.io/drawercli-aurora | LEGACY_LAUNCHER_NAME=drawercli INCLUDE_SYSTEM_APPS=true bash
+  # berhasil hanya jika drawercli sudah mengarah ke launcher
+  if [[ "$PREFIX/bin/drawercli" -ef "$PREFIX/bin/drawercli-aurora-rs" ]]; then
+    echo "Done! Please restart drawercli."
+    exit 0
+  fi
+  echo "Aurora launcher was not installed. Proceeding with the Nova version..."
 else
-  echo "Procced with the Nova version..."
+  echo "Proceeding with the Nova version..."
 fi
 
 shift $((OPTIND - 1))

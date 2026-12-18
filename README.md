@@ -15,6 +15,7 @@ Citation: Tange, O. (2025). GNU Parallel. Zenodo. doi:10.5281/zenodo.17692695
 <!--
 <p align="center">Application drawer in the terminal. Requires the Termuxlauncher library or app and Termux installed on the device.</p>
 -->
+
 <details>
   <summary><b>See Demo</b></summary>
   <br>
